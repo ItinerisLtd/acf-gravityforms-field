@@ -14,14 +14,6 @@ final class GFAPI
     public static array $inactiveForms = [];
 
     /**
-     * @return array<int, array<string, mixed>>
-     */
-    public static function get_forms(bool $isActive = true, bool $isTrash = false, string $sortColumn = 'id'): array
-    {
-        return array_values(self::$forms);
-    }
-
-    /**
      * @return array<string, mixed>|false
      */
     public static function get_form(int $formId): array|false

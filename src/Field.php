@@ -6,6 +6,7 @@ namespace Itineris\AcfGravityFormsField;
 
 use acf_field;
 use GFAPI;
+use GFFormsModel;
 
 use function array_filter;
 use function array_map;
@@ -22,6 +23,9 @@ use function sprintf;
 // phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps,SlevomatCodingStandard.TypeHints.DisallowMixedTypeHint.DisallowedMixedTypeHint
 final class Field extends acf_field
 {
+    /** @var array<int, string>|null */
+    private ?array $activeFormChoices = null;
+
     public function initialize(): void
     {
         $this->name = 'forms';
@@ -86,6 +90,31 @@ final class Field extends acf_field
     }
 
     /**
+     * Fetches only the ID and title columns, once per request, however many fields render.
+     *
+     * @return array<int, string>
+     */
+    private function activeFormChoices(): array
+    {
+        if (null !== $this->activeFormChoices) {
+            return $this->activeFormChoices;
+        }
+
+        $choices = [];
+        foreach (GFFormsModel::get_forms_columns(true, false, 'title', 'ASC', ['id', 'title']) as $form) {
+            if (! is_array($form)) {
+                continue;
+            }
+
+            $choices[(int) $form['id']] = (string) $form['title'];
+        }
+
+        $this->activeFormChoices = $choices;
+
+        return $choices;
+    }
+
+    /**
      * @param array<string, mixed> $field
      */
     public function render_field(array $field): void
@@ -96,16 +125,7 @@ final class Field extends acf_field
             return;
         }
 
-        $forms = GFAPI::get_forms(true, false, 'title');
-
-        $choices = [];
-        foreach ($forms as $form) {
-            if (! is_array($form)) {
-                continue;
-            }
-
-            $choices[(int) $form['id']] = (string) $form['title'];
-        }
+        $choices = $this->activeFormChoices();
 
         foreach (self::selectedFormIds($field['value'] ?? null) as $selectedId) {
             $choices[$selectedId] ??= self::unavailableFormLabel($selectedId);
