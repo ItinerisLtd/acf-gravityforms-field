@@ -7,6 +7,7 @@ namespace Itineris\AcfGravityFormsField\Tests\Unit;
 use acf_field;
 use Brain\Monkey\Functions;
 use GFAPI;
+use GFFormsModel;
 use Itineris\AcfGravityFormsField\Field;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
@@ -140,6 +141,19 @@ final class FieldTest extends TestCase
         (new Field())->render_field(['name' => 'acf[field_1]']);
 
         self::assertSame([3 => 'Contact'], $select->rendered['choices']);
+    }
+
+    public function testRenderFieldQueriesTheFormListOnceForSeveralFields(): void
+    {
+        $this->useGravityForms([3 => 'Contact', 5 => 'Survey']);
+        $select = $this->useSelectRenderer();
+        $field = new Field();
+
+        $field->render_field(['name' => 'acf[field_1]']);
+        $field->render_field(['name' => 'acf[field_2]']);
+
+        self::assertSame(1, GFFormsModel::$columnsQueries);
+        self::assertSame([3 => 'Contact', 5 => 'Survey'], $select->rendered['choices']);
     }
 
     public function testRenderFieldKeepsASavedFormThatIsNoLongerActive(): void

@@ -25,7 +25,7 @@ An [Advanced Custom Fields](https://www.advancedcustomfields.com/) field type th
 - PHP 8.4
 - WordPress 7.2
 - Advanced Custom Fields 6 (free or Pro)
-- Gravity Forms
+- Gravity Forms 2.7.5 or later
 - A Composer-managed project, such as [Bedrock](https://roots.io/bedrock/), which loads the Composer autoloader before plugins run. Plain WordPress sites without Composer are not supported.
 
 ## Installation

@@ -7,6 +7,7 @@ namespace Itineris\AcfGravityFormsField\Tests\Unit;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use GFAPI;
+use GFFormsModel;
 use PHPUnit\Framework\TestCase as PHPUnitTestCase;
 
 use function class_exists;
@@ -28,6 +29,7 @@ abstract class TestCase extends PHPUnitTestCase
         if (class_exists(GFAPI::class, false)) {
             GFAPI::$forms = [];
             GFAPI::$inactiveForms = [];
+            GFFormsModel::$columnsQueries = 0;
         }
 
         Monkey\tearDown();
@@ -41,6 +43,7 @@ abstract class TestCase extends PHPUnitTestCase
     {
         $root = dirname(__DIR__, 2);
         require_once "{$root}/stubs/GFAPI.php";
+        require_once "{$root}/stubs/GFFormsModel.php";
 
         GFAPI::$forms = [];
         foreach ($titlesById as $formId => $title) {
