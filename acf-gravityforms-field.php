@@ -3,7 +3,9 @@
  * Plugin Name:       ACF Gravity Forms Field
  * Plugin URI:        https://github.com/ItinerisLtd/acf-gravityforms-field
  * Description:       Adds an Advanced Custom Fields field type for selecting a Gravity Form.
+ * x-release-please-start-version
  * Version:           0.1.0
+ * x-release-please-end
  * Requires at least: 7.2
  * Requires PHP:      8.4
  * Author:            Itineris Limited
