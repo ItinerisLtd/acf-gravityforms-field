@@ -23,6 +23,14 @@
 
   <config name="minimum_wp_version" value="7.2" />
 
+  <!-- ACF's base class dictates snake_case method names and untyped signatures -->
+  <rule ref="PSR1.Methods.CamelCapsMethodName.NotCamelCaps">
+    <exclude-pattern>src/Field\.php</exclude-pattern>
+  </rule>
+  <rule ref="SlevomatCodingStandard.TypeHints.DisallowMixedTypeHint.DisallowedMixedTypeHint">
+    <exclude-pattern>src/Field\.php</exclude-pattern>
+  </rule>
+
   <rule ref="WordPress.WP.I18n">
     <properties>
       <property name="text_domain" type="array">
