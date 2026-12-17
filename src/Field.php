@@ -20,7 +20,6 @@ use function is_array;
 use function printf;
 use function sprintf;
 
-// phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps,SlevomatCodingStandard.TypeHints.DisallowMixedTypeHint.DisallowedMixedTypeHint
 final class Field extends acf_field
 {
     /** @var array<int, string>|null */
@@ -214,4 +213,3 @@ final class Field extends acf_field
         return sprintf(__('Form %d (not found)', 'acf-gravityforms-field'), $formId);
     }
 }
-// phpcs:enable PSR1.Methods.CamelCapsMethodName.NotCamelCaps,SlevomatCodingStandard.TypeHints.DisallowMixedTypeHint.DisallowedMixedTypeHint
